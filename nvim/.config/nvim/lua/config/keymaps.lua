@@ -44,6 +44,7 @@ end)
 
 map("n", "-", "<cmd>Oil<CR>")
 map("n", "<C-w>f", "<cmd>Oil<CR>")
+map("n", "<leader>e", "<cmd>Neotree toggle filesystem left<CR>")
 
 map({ "n", "x", "o" }, "m", function() require("flash").jump() end)
 map({ "n", "x", "o" }, "M", function() require("flash").treesitter() end)

@@ -9,6 +9,9 @@ vim.pack.add({
   gh("stevearc/conform.nvim"),
   gh("lewis6991/gitsigns.nvim"),
   { src = gh("saghen/blink.cmp"), version = vim.version.range("1.*") },
+  gh("nvim-lua/plenary.nvim"),
+  gh("MunifTanjim/nui.nvim"),
+  { src = gh("nvim-neo-tree/neo-tree.nvim"), version = vim.version.range("3") },
 })
 
 require("catppuccin").setup({ flavour = "mocha" })
@@ -23,6 +26,21 @@ require("mini.surround").setup()
 require("oil").setup({
   default_file_explorer = true,
   view_options = { show_hidden = true },
+})
+
+require("neo-tree").setup({
+  close_if_last_window = true,
+  default_source = "filesystem",
+  filesystem = {
+    follow_current_file = { enabled = true },
+    use_libuv_file_watcher = true,
+    hijack_netrw_behavior = "disabled",
+    filtered_items = { visible = true },
+  },
+  window = {
+    position = "left",
+    width = 32,
+  },
 })
 
 require("fzf-lua").setup({})
