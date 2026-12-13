@@ -1,0 +1,6 @@
+.DS_Store
+*.swp
+*~
+.zshrc.local
+**/local.ghostty
+mise/.config/mise/config.local.toml

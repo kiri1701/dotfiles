@@ -1,0 +1,5 @@
+[tools]
+# node = "lts"
+# python = "3"
+# ruby = "3"
+# go = "latest"
