@@ -35,11 +35,13 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 [ -x /opt/homebrew/bin/brew ] && eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# 2. パッケージ
+# 2. パッケージ（失敗しても Stow へ進む）
 if [ "$DRY_RUN" -eq 1 ]; then
   echo "[dry-run] brew bundle --file=$DOTFILES_DIR/Brewfile"
 else
-  brew bundle --file="$DOTFILES_DIR/Brewfile"
+  if ! brew bundle --file="$DOTFILES_DIR/Brewfile"; then
+    echo "warning: brew bundle failed; continuing with Stow. Fix Brewfile leftovers and re-run if needed." >&2
+  fi
 fi
 
 # 3. 既存の実ファイル・旧リンクを退避
