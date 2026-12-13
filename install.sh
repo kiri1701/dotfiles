@@ -43,28 +43,31 @@ else
 fi
 
 # 3. 既存の実ファイル・旧リンクを退避
+# Skip only healthy links that already point at the expected Stow path.
+# Broken links and stale DOTFILES_DIR links (old flat layout) are backed up.
 backup_if_conflict() {
   local target="$1"
-  if [ -e "$target" ] || [ -L "$target" ]; then
-    if [ -L "$target" ]; then
-      local dest
-      dest="$(readlink "$target")"
-      case "$dest" in
-      "$DOTFILES_DIR"/*) return 0 ;;
-      esac
-    fi
-    local backup="$BACKUP_DIR$target"
-    echo "backup: $target -> $backup"
-    run mkdir -p "$(dirname "$backup")"
-    run mv "$target" "$backup"
+  local expected="${2:-}"
+
+  if [ ! -e "$target" ] && [ ! -L "$target" ]; then
+    return 0
   fi
+
+  if [ -n "$expected" ] && [ -L "$target" ] && [ -e "$target" ] && [ -e "$expected" ] && [ "$target" -ef "$expected" ]; then
+    return 0
+  fi
+
+  local backup="$BACKUP_DIR$target"
+  echo "backup: $target -> $backup"
+  run mkdir -p "$(dirname "$backup")"
+  run mv "$target" "$backup"
 }
-backup_if_conflict "$HOME/.zshrc"
+backup_if_conflict "$HOME/.zshrc" "$DOTFILES_DIR/zsh/.zshrc"
 backup_if_conflict "$HOME/.tmux.conf"
-backup_if_conflict "$HOME/.config/nvim"
-backup_if_conflict "$HOME/.config/ghostty/config.ghostty"
+backup_if_conflict "$HOME/.config/nvim" "$DOTFILES_DIR/nvim/.config/nvim"
+backup_if_conflict "$HOME/.config/ghostty/config.ghostty" "$DOTFILES_DIR/ghostty/.config/ghostty/config.ghostty"
 backup_if_conflict "$HOME/.config/ghostty/config"
-backup_if_conflict "$HOME/.config/mise/config.toml"
+backup_if_conflict "$HOME/.config/mise/config.toml" "$DOTFILES_DIR/mise/.config/mise/config.toml"
 
 GHOSTTY_MAC="$HOME/Library/Application Support/com.mitchellh.ghostty"
 if [ -f "$GHOSTTY_MAC/config.ghostty" ] || [ -f "$GHOSTTY_MAC/config" ]; then
