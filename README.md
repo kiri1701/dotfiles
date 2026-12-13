@@ -12,8 +12,10 @@ macOS Apple Silicon 向けの設定。GNU Stow で `$HOME` にシンボリック
 | `ghostty/` | Ghostty（Catppuccin Mocha） |
 | `nvim/` | Neovim 0.13 + `vim.pack`（Lua） |
 | `mise/` | mise `config.toml`（tools はコメントアウト） |
+| `vscode/` | VS Code の `settings.json` / `keybindings.json` |
+| `vscode-extensions.txt` | 言語用拡張の ID（Stow しない） |
 
-Stow 対象パッケージ: `zsh` `ghostty` `nvim` `mise`。ルートの README / install.sh / Brewfile / .gitignore は Stow しない。
+Stow 対象パッケージ: `zsh` `ghostty` `nvim` `mise` `vscode`。ルートの README / install.sh / Brewfile / .gitignore / `vscode-extensions.txt` は Stow しない。
 
 ## セットアップ
 
@@ -55,9 +57,22 @@ cd ~/dotfiles
 
 ロックファイル `nvim/.config/nvim/nvim-pack-lock.json` をコミットしてマシン間で揃える。
 
+## VS Code
+
+編集は Neovim（拡張 `vscode-neovim`、実行ファイル `/opt/homebrew/bin/nvim`）。VS Code 上では `vim.g.vscode` になり、`lua/config/vscode.lua` のキーマップだけを読む。プラグインと Neovim 側 LSP は起動しない。
+
+| 言語 | VS Code 側 |
+| --- | --- |
+| Python | ty（補完・診断）+ Ruff（format / import） |
+| TypeScript / React | 組み込み tsserver + oxlint / oxfmt（`oxc.oxc-vscode`） |
+| Go | Go 拡張（gopls） |
+| Rust | rust-analyzer（`cargo check`。保存時フォーマット） |
+
+ターミナルの Neovim はこれまで通り `lua_ls` と `pyright`。`jj` で insert を抜け、`j`/`k` は表示行移動、`gd` / `K` / `<leader>F` は VS Code の定義ジャンプ・ホバー・フォーマットに渡す。
+
 ## 解除
 
 ```bash
 cd ~/dotfiles
-stow -D -t "$HOME" zsh ghostty nvim mise
+stow -D -t "$HOME" zsh ghostty nvim mise vscode
 ```

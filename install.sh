@@ -2,7 +2,7 @@
 set -euo pipefail
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(zsh ghostty nvim mise)
+PACKAGES=(zsh ghostty nvim mise vscode)
 BACKUP_DIR="$HOME/.dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 DRY_RUN=0
 
@@ -70,6 +70,10 @@ backup_if_conflict "$HOME/.config/nvim" "$DOTFILES_DIR/nvim/.config/nvim"
 backup_if_conflict "$HOME/.config/ghostty/config.ghostty" "$DOTFILES_DIR/ghostty/.config/ghostty/config.ghostty"
 backup_if_conflict "$HOME/.config/ghostty/config"
 backup_if_conflict "$HOME/.config/mise/config.toml" "$DOTFILES_DIR/mise/.config/mise/config.toml"
+CODE_USER="$HOME/Library/Application Support/Code/User"
+VSCODE_USER="$DOTFILES_DIR/vscode/Library/Application Support/Code/User"
+backup_if_conflict "$CODE_USER/settings.json" "$VSCODE_USER/settings.json"
+backup_if_conflict "$CODE_USER/keybindings.json" "$VSCODE_USER/keybindings.json"
 
 GHOSTTY_MAC="$HOME/Library/Application Support/com.mitchellh.ghostty"
 if [ -f "$GHOSTTY_MAC/config.ghostty" ] || [ -f "$GHOSTTY_MAC/config" ]; then
@@ -95,7 +99,21 @@ if command -v mise >/dev/null 2>&1 && [ -f "$HOME/.config/mise/config.toml" ]; t
   fi
 fi
 
-# 6. マシン固有ファイル
+# 6. VS Code 拡張（言語サーバ。編集は Neovim）
+if command -v code >/dev/null 2>&1 && [ -f "$DOTFILES_DIR/vscode-extensions.txt" ]; then
+  while IFS= read -r ext || [ -n "$ext" ]; do
+    case "$ext" in
+      "" | \#*) continue ;;
+    esac
+    if [ "$DRY_RUN" -eq 1 ]; then
+      echo "[dry-run] code --install-extension $ext"
+    else
+      code --install-extension "$ext"
+    fi
+  done < "$DOTFILES_DIR/vscode-extensions.txt"
+fi
+
+# 7. マシン固有ファイル
 if [ ! -f "$HOME/.zshrc.local" ]; then
   echo "create: $HOME/.zshrc.local"
   run touch "$HOME/.zshrc.local"

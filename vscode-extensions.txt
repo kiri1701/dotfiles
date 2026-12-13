@@ -1,0 +1,9 @@
+asvetliakov.vscode-neovim
+oxc.oxc-vscode
+rust-lang.rust-analyzer
+ms-python.python
+ms-python.debugpy
+astral-sh.ty
+charliermarsh.ruff
+golang.go
+pkief.material-icon-theme
