@@ -63,10 +63,12 @@ cd ~/dotfiles
 
 | 言語 | VS Code 側 |
 | --- | --- |
-| Python | ty（補完・診断）+ Ruff（format / import） |
+| Python | ty（補完・診断）+ Ruff（fix / import / format） |
 | TypeScript / React | 組み込み tsserver + oxlint / oxfmt（`oxc.oxc-vscode`） |
 | Go | Go 拡張（gopls） |
-| Rust | rust-analyzer（`cargo check`。保存時フォーマット） |
+| Rust | rust-analyzer（`cargo check`） |
+
+保存時のフォーマットはしない。整形は `<leader>F`。保存時に走るのは Ruff の fix と import、oxlint の fix、gopls の import 整理。
 
 ターミナルの Neovim はこれまで通り `lua_ls` と `pyright`。`jj` で insert を抜け、`j`/`k` は表示行移動、`gd` / `K` / `<leader>F` は VS Code の定義ジャンプ・ホバー・フォーマットに渡す。
 

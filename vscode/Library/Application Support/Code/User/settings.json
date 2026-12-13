@@ -1,29 +1,19 @@
 {
-  "editor.fontFamily": "Fira Code",
-  "editor.fontLigatures": true,
   "editor.fontSize": 12,
   "editor.wordWrap": "on",
   "editor.tabCompletion": "on",
   "editor.minimap.enabled": false,
-  "editor.suggestSelection": "first",
-  "editor.formatOnSave": true,
-  "editor.formatOnSaveMode": "modificationsIfAvailable",
   "editor.linkedEditing": true,
   "editor.inlayHints.enabled": "offUnlessPressed",
   "editor.wordBasedSuggestions": "off",
-  "editor.largeFileOptimizations": true,
-  "editor.cursorSmoothCaretAnimation": "off",
-  "editor.smoothScrolling": false,
   "editor.stickyScroll.enabled": false,
   "editor.quickSuggestions": {
     "other": true,
     "comments": false,
     "strings": false
   },
-  "editor.bracketPairColorization.enabled": true,
   "editor.guides.bracketPairs": "active",
   "editor.accessibilitySupport": "off",
-  "editor.inlineSuggest.enabled": true,
 
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
@@ -51,7 +41,6 @@
     "**/vendor/**": true
   },
   "search.exclude": {
-    "**/node_modules": true,
     "**/.venv": true,
     "**/venv": true,
     "**/target": true,
@@ -64,8 +53,9 @@
 
   "terminal.integrated.copyOnSelection": true,
   "terminal.integrated.fontSize": 10.5,
-  "terminal.integrated.inheritEnv": true,
-  "terminal.integrated.cwd": "${workspaceFolder}",
+  "terminal.integrated.env.osx": {
+    "Q_NEW_SESSION": "1"
+  },
 
   "explorer.confirmDragAndDrop": false,
   "explorer.confirmDelete": false,
@@ -76,17 +66,14 @@
   "workbench.editor.empty.hint": "hidden",
   "workbench.reduceMotion": "on",
   "workbench.tips.enabled": false,
-  "workbench.list.smoothScrolling": false,
   "workbench.editor.limit.enabled": true,
   "workbench.editor.limit.value": 8,
   "workbench.editor.limit.perEditorGroup": true,
 
   "telemetry.telemetryLevel": "off",
   "update.showReleaseNotes": false,
-  "redhat.telemetry.enabled": false,
 
   "git.confirmSync": false,
-  "git.autofetch": false,
   "git.enableSmartCommit": true,
   "git.ignoreMissingGitWarning": true,
   "git.openRepositoryInParentFolders": "always",
@@ -99,28 +86,16 @@
   "vscode-neovim.neovimExecutablePaths.darwin": "/opt/homebrew/bin/nvim",
 
   "python.languageServer": "None",
-  "ty.diagnosticMode": "openFilesOnly",
-  "ty.disableLanguageServices": false,
 
   "typescript.updateImportsOnFileMove.enabled": "always",
   "javascript.updateImportsOnFileMove.enabled": "always",
   "typescript.disableAutomaticTypeAcquisition": true,
   "typescript.tsserver.maxTsServerMemory": 2048,
-  "eslint.enable": false,
 
-  "go.useLanguageServer": true,
-  "go.toolsManagement.autoUpdate": false,
   "go.diagnostic.vulncheck": "Off",
 
-  "rust-analyzer.check.command": "check",
-
-  "githubPullRequests.pullBranch": "never",
-  "githubPullRequests.createOnPublishBranch": "never",
-
   "[python]": {
-    "editor.tabSize": 4,
     "editor.defaultFormatter": "charliermarsh.ruff",
-    "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
       "source.organizeImports.ruff": "explicit"
@@ -129,77 +104,56 @@
   "[javascript]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false,
     "editor.codeActionsOnSave": {
-      "source.format.oxc": "explicit",
       "source.fixAll.oxc": "explicit"
     }
   },
   "[javascriptreact]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false,
     "editor.codeActionsOnSave": {
-      "source.format.oxc": "explicit",
       "source.fixAll.oxc": "explicit"
     }
   },
   "[typescript]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false,
     "editor.codeActionsOnSave": {
-      "source.format.oxc": "explicit",
       "source.fixAll.oxc": "explicit"
     }
   },
   "[typescriptreact]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false,
     "editor.codeActionsOnSave": {
-      "source.format.oxc": "explicit",
       "source.fixAll.oxc": "explicit"
     }
   },
   "[json]": {
     "editor.tabSize": 2,
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false,
-    "editor.codeActionsOnSave": {
-      "source.format.oxc": "explicit"
-    }
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[jsonc]": {
     "editor.tabSize": 2,
-    "editor.defaultFormatter": "oxc.oxc-vscode",
-    "editor.formatOnSave": false,
-    "editor.codeActionsOnSave": {
-      "source.format.oxc": "explicit"
-    }
+    "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "[html]": {
     "editor.tabSize": 2,
     "editor.defaultFormatter": "vscode.html-language-features"
   },
   "[yaml]": {
-    "editor.tabSize": 2,
-    "editor.defaultFormatter": "redhat.vscode-yaml"
+    "editor.tabSize": 2
   },
   "[markdown]": {
     "files.trimTrailingWhitespace": false
   },
   "[go]": {
-    "editor.tabSize": 4,
     "editor.insertSpaces": false,
-    "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.organizeImports": "explicit"
     }
   },
   "[rust]": {
-    "editor.tabSize": 4,
-    "editor.defaultFormatter": "rust-lang.rust-analyzer",
-    "editor.formatOnSave": true
+    "editor.defaultFormatter": "rust-lang.rust-analyzer"
   }
 }
