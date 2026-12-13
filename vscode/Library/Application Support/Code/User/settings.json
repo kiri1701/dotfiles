@@ -27,6 +27,17 @@
 
   "files.trimTrailingWhitespace": true,
   "files.insertFinalNewline": true,
+  "files.exclude": {
+    "**/node_modules": true,
+    "**/.venv": true,
+    "**/venv": true,
+    "**/__pycache__": true,
+    "**/target": true,
+    "**/dist": true,
+    "**/.next": true,
+    "**/vendor": true,
+    "**/.git/objects": true
+  },
   "files.watcherExclude": {
     "**/.git/objects/**": true,
     "**/.git/subtree-cache/**": true,
@@ -61,7 +72,7 @@
 
   "workbench.startupEditor": "none",
   "workbench.colorTheme": "Default Dark Modern",
-  "workbench.iconTheme": "material-icon-theme",
+  "workbench.iconTheme": "vs-seti",
   "workbench.editor.empty.hint": "hidden",
   "workbench.reduceMotion": "on",
   "workbench.tips.enabled": false,
@@ -94,6 +105,7 @@
   "typescript.updateImportsOnFileMove.enabled": "always",
   "javascript.updateImportsOnFileMove.enabled": "always",
   "typescript.disableAutomaticTypeAcquisition": true,
+  "typescript.tsserver.maxTsServerMemory": 2048,
   "eslint.enable": false,
 
   "go.useLanguageServer": true,
