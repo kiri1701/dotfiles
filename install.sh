@@ -43,8 +43,10 @@ else
 fi
 
 # 3. 既存の実ファイル・旧リンクを退避
-# Skip only healthy links that already point at the expected Stow path.
-# Broken links and stale DOTFILES_DIR links (old flat layout) are backed up.
+# Skip when target already is the expected Stow path (same device/inode via -ef).
+# Do not require -L: Stow may directory-fold (e.g. ~/.config/ghostty -> package dir),
+# so leaf paths look like regular files reached through a parent symlink.
+# Broken links and non-equivalent paths (old flat layout) are backed up.
 backup_if_conflict() {
   local target="$1"
   local expected="${2:-}"
@@ -53,7 +55,7 @@ backup_if_conflict() {
     return 0
   fi
 
-  if [ -n "$expected" ] && [ -L "$target" ] && [ -e "$target" ] && [ -e "$expected" ] && [ "$target" -ef "$expected" ]; then
+  if [ -n "$expected" ] && [ -e "$target" ] && [ -e "$expected" ] && [ "$target" -ef "$expected" ]; then
     return 0
   fi
 
