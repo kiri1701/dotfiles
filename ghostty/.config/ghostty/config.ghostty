@@ -1,0 +1,6 @@
+font-size = 14
+theme = Catppuccin Mocha
+macos-option-as-alt = true
+window-padding-x = 6
+window-padding-y = 4
+config-file = ?local.ghostty
